@@ -226,6 +226,8 @@ WHERE
 	return err
 }
 
+// clearPreviousCommandsQueue deactivates the pending commands of requestType queued for the devices,
+// e.g. a not yet delivered profile that a newer one replaces. Commands of other types stay queued.
 func clearPreviousCommandsQueue(ctx context.Context, tx *sql.Tx, ids []string, requestType string) error {
 	idsLen := len(ids)
 	placeholders := make([]string, idsLen)
@@ -253,7 +255,8 @@ WHERE
     e.device_id IN(`+strings.Join(placeholders, ",")+`) AND
     enrollment_queue.active = TRUE AND
     (r.status IS NULL OR r.status = 'NotNow') AND 
-    enrollment_queue.id = q.id;`,
+    enrollment_queue.id = q.id AND
+    enrollment_queue.command_uuid = q.command_uuid;`,
 		args...)
 	return err
 }
