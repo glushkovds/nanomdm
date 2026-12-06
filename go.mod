@@ -1,6 +1,6 @@
 module github.com/micromdm/nanomdm
 
-go 1.24.4
+go 1.23.0
 
 require (
 	github.com/RobotsAndPencils/buford v0.14.0
